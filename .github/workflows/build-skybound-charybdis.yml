@@ -16,6 +16,10 @@ on:
           - WORKMAN
           - CANARY
           - DVORAK
+      keyboard_name:
+        description: 'Keyboard BLE name (leave empty for default)'
+        type: string
+        default: ''
 jobs:
   build:
     uses: ./.github/workflows/main.yml
@@ -24,3 +28,4 @@ jobs:
       board: '["nice_nano//zmk"]'
       shield: '["charybdis_left","charybdis_right"]'
       alphas: '["${{ inputs.alphas || ''default'' }}"]'
+      keyboard_name: '["${{ inputs.keyboard_name || ''default'' }}"]'

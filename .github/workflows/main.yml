@@ -44,6 +44,9 @@ on:
       modules:
         type: string
         default: '["default"]'
+      keyboard_name:
+        type: string
+        default: '["default"]'
   
 
 jobs:
@@ -67,6 +70,7 @@ jobs:
         kconfig: ${{ fromJSON(inputs.kconfig) }}
         branches: ${{ fromJSON(inputs.branches) }}
         modules: ${{ fromJSON(inputs.modules) }}
+        keyboard_name: ${{ fromJSON(inputs.keyboard_name) }}
     env:
       MIRYOKU_DEBUG: ${{ secrets.MIRYOKU_DEBUG }}
     steps:
@@ -148,6 +152,11 @@ jobs:
             echo "${{ matrix.kconfig }}" >> "$kconfig_file"
             test "$MIRYOKU_DEBUG" = 'MIRYOKU_DEBUG_TRUE' && cp "$kconfig_file" "$artifact_dir"
             run_name="$run_name kconfig_"`echo "${{ matrix.kconfig }}" | md5sum | head -c "$hash_length"`
+          fi
+
+          if [ -n "${{ matrix.keyboard_name }}" -a "${{ matrix.keyboard_name }}" != 'default' ]
+          then
+            echo 'CONFIG_ZMK_KEYBOARD_NAME="${{ matrix.keyboard_name }}"' >> "${GITHUB_WORKSPACE}/miryoku_zmk/config/$keyboard_split.conf"
           fi
 
           if [ -n "${{ matrix.branches }}" -a "${{ matrix.branches }}" != 'default' ]
