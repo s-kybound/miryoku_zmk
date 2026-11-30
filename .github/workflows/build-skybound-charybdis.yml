@@ -20,6 +20,10 @@ on:
         description: 'Keyboard BLE name (leave empty for default)'
         type: string
         default: ''
+      disable_left_outer_thumb:
+        description: 'Ignore the broken left outer thumb switch (untick once repaired)'
+        type: boolean
+        default: true
 jobs:
   build:
     uses: ./.github/workflows/main.yml
@@ -29,3 +33,4 @@ jobs:
       shield: '["charybdis_left","charybdis_right"]'
       alphas: '["${{ inputs.alphas || ''default'' }}"]'
       keyboard_name: '["${{ inputs.keyboard_name || ''default'' }}"]'
+      custom_config: '["${{ inputs.disable_left_outer_thumb && ''#define CHARYBDIS_DISABLE_LEFT_OUTER_THUMB'' || ''default'' }}"]'
