@@ -67,6 +67,12 @@ ZMK_BEHAVIOR(td_caps, tap_dance,
     bindings = <&caps_word>, <&kp CAPS>;
 )
 
+#define U_TD_LT(NAME, LAYER, TAP, DTAP) \
+ZMK_BEHAVIOR(NAME, tap_dance, \
+    tapping-term-ms = <HM_TAPPING_TERM_FAST>; \
+    bindings = <&u_lt LAYER TAP>, <&kp DTAP>; \
+)
+
 #if defined (MIRYOKU_KEYBOARD_CHARYBDIS)
 /* hold for trackball layer; tap sends the alpha at this position */
 ZMK_BEHAVIOR(u_ball, hold_tap,
@@ -119,7 +125,7 @@ ZMK_BEHAVIOR(u_ball, hold_tap,
 &kp K00,             &kp K01,             &kp K02,             &kp K03,             &kp K04,             &kp K05,             &kp K06,             &kp K07,             &kp K08,             &kp K09,                \
 U_HML(LGUI, K10),    U_HML(LALT, K11),    U_HML(LCTRL, K12),   U_HML(LSHFT, K13),   &kp K14,             &kp K15,             U_HMR(LSHFT, K16),   U_HMR(LCTRL, K17),   U_HMR(LALT, K18),    U_HMR(LGUI, K19),       \
 &kp K20,             U_HML(RALT, K21),    &kp K22,             U_BALL_KEY(K23),     &kp K24,             &kp K25,             &kp K26,             &kp K27,             U_HMR(RALT, K28),    &kp K29,    \
-U_NP,              U_NP,              U_LT(U_MEDIA, ESC),U_LT(U_NAV, SPACE),U_LT(U_MOUSE, TAB),U_LT(U_SYM, RET),  U_LT(U_NUM, BSPC), U_LT(U_FUN, DEL),  U_NP,              U_NP
+U_NP,              U_NP,              &td_media_esc,     U_LT(U_NAV, SPACE),U_LT(U_MOUSE, TAB),U_LT(U_SYM, RET),  U_LT(U_NUM, BSPC), U_LT(U_FUN, DEL),  U_NP,              U_NP
 
 // select base alphas via MIRYOKU_ALPHAS_* (set by workflow or manually)
 #if defined(MIRYOKU_ALPHAS_QWERTY)
@@ -186,6 +192,8 @@ U_LAYER_LIST_BALL
 #define U_SYM    8
 #define U_FUN    9
 #define U_GAME  10
+
+U_TD_LT(td_media_esc, U_MEDIA, K_APP, ESC)
 
 #define MIRYOKU_LAYER_GAME \
 &kp R,             &kp Q,             &kp W,             &kp E,             &kp T,             &kp Y,             &kp U,             &kp I,             &kp O,             &kp P,           \
