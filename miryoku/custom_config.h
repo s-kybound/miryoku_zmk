@@ -81,7 +81,7 @@ ZMK_BEHAVIOR(u_ball, hold_tap,
     quick-tap-ms = <HM_TAPPING_TERM_FAST>;
     require-prior-idle-ms = <HM_PRIOR_IDLE_MS>;
     bindings = <&mo>, <&kp>;
-    hold-trigger-key-positions = <19 20 26 27>;
+    hold-trigger-key-positions = <19 20 21 22 26 27 34>;
 )
 #define U_BALL_KEY(K) &u_ball U_BALL K
 #else
@@ -332,8 +332,8 @@ U_NP,              U_NP,              &kp ESC,           &kp SPACE,         &kp 
    click. everything else falls through to the layer below */
 #define MIRYOKU_LAYER_BALL \
 &trans,            &trans,            &trans,            &trans,            &trans,            &trans,            &trans,            &trans,            &trans,            &trans, \
-&trans,            &trans,            &trans,            &trans,            &trans,            &trans,            U_BTN1,            U_BTN2,            &trans,            &trans, \
-&trans,            &mo U_SNIPE,       &mo U_SCROLL,      &trans,            &trans,            &trans,            &trans,            &trans,            &trans,            &trans, \
+&trans,            &trans,            &trans,            &trans,            &trans,            &trans,            U_BTN1,            U_BTN2,            &kp LSHFT,         &kp LCTRL, \
+&trans,            &mo U_SNIPE,       &mo U_SCROLL,      &trans,            &trans,            &trans,            &trans,            &trans,            &trans,            &kp LALT, \
 U_NP,              U_NP,              &trans,            &trans,            &trans,            &trans,            &trans,            &trans,            U_NP,              U_NP
 
 #define MIRYOKU_LAYERMAPPING_BALL( \
